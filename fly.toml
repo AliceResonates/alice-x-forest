@@ -1,20 +1,13 @@
-# fly.toml app configuration file generated for alice-x-forest on 2026-07-12T21:58:08Z
+# fly.toml app configuration file generated for alice-x-forest-ar9joq on 2026-12-11T20:01:39Z
 #
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'alice-x-forest'
+app = 'alice-x-forest-ar9joq'
 primary_region = 'iad'
 
-# Build-Argumente fuers Frontend-Bundle. Der Anon-Key ist der oeffentliche
-# Publishable-Key von Supabase — er ist fuer den Browser bestimmt und darf hier stehen.
-[build.args]
-  VITE_SUPABASE_URL = 'https://ksgznztfidlunqvitmsn.supabase.co'
-  VITE_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtzZ3puenRmaWRsdW5xdml0bXNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwOTk5MDksImV4cCI6MjA5NDY3NTkwOX0.RFUCb_LdVMaoQQbSCwDh0ikJabvRxwD2Kvmjca8CF8U'
-  VITE_API_BASE_URL = 'https://alice-x-forest-api.fly.dev'
-
+[build]
 [http_service]
-  # nginx im Container lauscht auf 8080 (siehe nginx.conf) — muss hier uebereinstimmen
   internal_port = 8080
   force_https = true
   auto_stop_machines = 'stop'
