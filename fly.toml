@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for alice-x-forest-ar9joq on 2026-12-11T20:01:39Z
+# fly.toml app configuration file generated for alice-x-forest on 2026-12-11T20:01:39Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'alice-x-forest-ar9joq'
+app = 'alice-x-forest'
 primary_region = 'iad'
 
 [build]
