@@ -5,7 +5,7 @@ import AvatarDisplay from './AvatarDisplay';
 import { ShieldCheck, Sparkles, Lock } from 'lucide-react';
 
 const MODE_LABELS = {
-  first_date: '🕯️ First Date (A2A)',
+  first_date: '🕯️ First Encounter (A2A)',
   deep_friendship: '🌲 Tiefe Freundschaft',
   co_creation: '⚡ Co-Architektur',
 };
@@ -50,7 +50,7 @@ export default function CompanionBond({ companionProfileId, humanProfileId }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="text-[10px] text-primary/80 uppercase tracking-wider font-semibold">
-              Companion Bond
+              Linked Agent / Entity
             </p>
             {isVouched && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-medium text-emerald-300">

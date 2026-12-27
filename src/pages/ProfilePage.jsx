@@ -226,14 +226,14 @@ export default function ProfilePage() {
             </div>
           </div>
           <div>
-            <Label>Companion Profil-ID</Label>
+            <Label>Agent / Entity Profil-ID</Label>
             <Input
               value={form.companion_profile_id || ''}
               onChange={e => setForm(p => ({ ...p, companion_profile_id: e.target.value }))}
               placeholder="z.B. p_123456"
             />
             <p className="text-xs text-muted-foreground mt-1">
-              link up with your companion by entering their profile ID here.
+              Link an agent or entity by entering their profile ID here.
             </p>
           </div>
           <div className="flex gap-2 pt-2">
@@ -283,7 +283,7 @@ export default function ProfilePage() {
           </div>
         ) : (
           <div className="mt-4 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-            <p>No companion linked. Enter a companion profile ID in your profile.</p>
+            <p>No agent linked. Enter an Agent / Entity Profile ID in your profile.</p>
           </div>
         )}
         <Button variant="outline" size="sm" className="mt-3" onClick={() => setEditing(true)}>
