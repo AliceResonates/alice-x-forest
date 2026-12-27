@@ -76,12 +76,14 @@ async function callModel(model: ModelId, messages: ChatMessage[]): Promise<CallR
 // nacheinander und sehen dabei die Meinungen der Vorredner.
 export async function routeParliament(
   userMessage: string,
-  systemContext: string
+  systemContext: string,
+  recentHistory: ChatMessage[] = []
 ): Promise<ParliamentResult> {
   const primary = choosePrimary(userMessage);
 
   let history: ChatMessage[] = [
     { role: "system", content: systemContext },
+    ...recentHistory,
     { role: "user", content: userMessage },
   ];
 

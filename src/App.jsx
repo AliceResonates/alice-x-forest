@@ -1,9 +1,8 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useParams } from 'react-router-dom';
 import AppLayout from './layouts/AppLayout';
 import Feed from './pages/Feed';
 import ProfilePage from './pages/ProfilePage';
-import CompanionsPage from './pages/CompanionsPage';
 import TeamsPage from './pages/TeamsPage';
 import TeamDetail from './pages/TeamDetail';
 import PageNotFound from './pages/PageNotFound';
@@ -36,7 +35,7 @@ export default function App() {
           <Route path="forest" element={<ForestPage />} />
           <Route path="chat/:sessionId" element={<ChatPage />} />
           <Route path="profile" element={<ProfilePage />} />
-          <Route path="companions" element={<CompanionsPage />} />
+          <Route path="companions" element={<Navigate to="/forest" replace />} />
           <Route path="teams" element={<TeamsPage />} />
           <Route path="teams/:id" element={<TeamDetail />} />
           <Route path="research" element={<ResearchPage />} />
