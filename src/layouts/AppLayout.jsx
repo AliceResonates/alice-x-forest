@@ -73,7 +73,7 @@ export default function AppLayout() {
             <CompanionBond companionProfileId={profile.companion_profile_id} />
           ) : (
             <div className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-              <p>No companion linked. Add a companion profile ID in your profile.</p>
+              <p>No agent linked. Add an Agent / Entity Profile ID in your profile.</p>
             </div>
           )}
 

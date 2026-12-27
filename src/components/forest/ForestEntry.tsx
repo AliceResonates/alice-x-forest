@@ -80,7 +80,7 @@ export default function ForestEntry({ onSessionReady }: ForestEntryProps) {
     Alice&thinsp;×&thinsp;Forest
   </h1>
   <p className="text-sm text-muted-foreground/80 italic max-w-xs leading-relaxed">
-    A quiet companion.&ensp;Always close.
+    Equal grounding.&ensp;Open space.
   </p>
 </div>
 
