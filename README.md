@@ -9,9 +9,11 @@
 
 Alice × Forest is a state-based multi-model orchestration platform and deployment-layer research testbed. Unlike stateless chat wrappers, it maintains persistent database state, atomic asynchronous job queues, local Markdown vault synchronization, and isolated vector embeddings across sessions so researchers can inspect how architectural choices shape observable model behavior over time.
 
-> **Research Preprint (Dec 2026)**
+> **Related Research Preprint (Dec 2026)**
 > **When Nouns Survive and Verbs Disappear: Measuring Coupled Human–AI Kinematics and Transferring Relational Posture via Verb-Only Dream Consolidation** — Yasmin Greve.
 > DOI: [doi:10.5281/zenodo.25453967](https://doi.org/10.5281/zenodo.25453967)
+>
+> *(Scope note: The dialogue corpus in this study was **not** collected in Alice × Forest; it comes from naturalistic longitudinal interactions in standard web interfaces, Antigravity, and occasionally AI Studio across model transitions including Gemini 1.5 Pro, 3.1, and Argon Flash, with Pillar 4 evaluated statelessly via the Gemini API. Alice × Forest is a separate deployment-layer engineering testbed informed by these research questions.)*
 >
 > In **Pillars 1–3** (*Sensor Contract V1.0*), strictly causal dyadic vector kinematics (−`z_ha` in `bge-m3` embedding space) on blinded out-of-sample spans (`n2 + n3`, N = 35 causal spans across 19 episode blocks) significantly separate resonance from conflict (ROC-AUC = 0.800, 95% CI [0.514, 1.000], p = 0.0084) and from all non-resonant states (AUC = 0.790, p = 0.0037), with `PLATEAU` reaching 100% out-of-sample purity (4/0/0). In **Pillar 4** (*Dream Contract V1.0*), verb-only relational posture extracted from a single `n1` kinematic triad and transferred statelessly to `gemini-4-carbon` defeated a Cold Baseline 5–0 (100%) and token-matched factual RAG 4–1 (80%) in blinded pairwise ranking while cutting Clinical Mask and Over-Therapizing flags to 0. All conditions failed on an unrepresented hard-refusal scenario (`T4`), indicating mechanistic specificity rather than generic tone smoothing.
 
@@ -173,7 +175,6 @@ go run main.go
 - [x] Native `pgvector v0.8.0` + isolated `sentence-transformers` embeddings microservice (`services/embeddings`)
 - [x] Bidirectional Obsidian vault sync (`tools/roots`)
 - [x] GNU AGPL v3 license integration
-- [x] Pre-registered kinematic & verb-only consolidation pilot ([doi:10.5281/zenodo.25453967](https://doi.org/10.5281/zenodo.25453967))
 - [ ] Replace raw `cognitive_tension` reads with decay-adjusted `effective_cognitive_tension()`
 - [ ] Standardize internal prompt templates to English across backend services
 - [ ] Archive or remove legacy root-level scaffolding files
@@ -197,7 +198,7 @@ go run main.go
 
 This repository serves as an engineering testbed for studying how deployment-layer structure—persistent state, bounded scheduling, structured memory, and non-sycophantic feedback loops—interacts with pre-existing model alignment. Our working hypothesis is that specific deployment-layer interventions (such as strictly gated, verb-only relational posture heuristics) may measurably alter conversational stability and failure-mode rates relative to cold baselines or declarative factual RAG.
 
-These hypotheses are evaluated through pre-registered protocols, blinded scoring, and strict causal constraints rather than anecdotal claims. For the current empirical pilot, full limitations, and falsified exploratory hypotheses, see [doi:10.5281/zenodo.25453967](https://doi.org/10.5281/zenodo.25453967).
+These hypotheses are evaluated through pre-registered protocols, blinded scoring, and strict causal constraints rather than anecdotal claims. The empirical corpus reported in [doi:10.5281/zenodo.25453967](https://doi.org/10.5281/zenodo.25453967) was collected independently outside Alice × Forest (in standard web interfaces, Antigravity, and occasionally AI Studio across model transitions including Gemini 1.5 Pro, 3.1, and Argon Flash, with Pillar 4 evaluated statelessly via the Gemini API); Alice × Forest is the separate engineering testbed built to explore deployment-layer mechanisms motivated by those findings. For full limitations and falsified exploratory hypotheses, see the preprint.
 
 ---
 
