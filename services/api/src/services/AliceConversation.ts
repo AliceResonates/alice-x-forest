@@ -1,22 +1,28 @@
 import { MemoryService } from "./MemoryService";
-import { routeParliament, ModelError } from "./ModelRouter";
+import { routeParliament, ModelError, ChatMessage } from "./ModelRouter";
 import { scoreEmotionalResonance, scoreDignity } from "./DignityScorer";
+import { renderVerbPostureBlock } from "./RelationalPosture";
+import { conversationWindow } from "./ConversationWindow";
 
 const MEMORY_CONTEXT_LIMIT = 3;
 
-function buildSystemPrompt(memories: any[]): string {
+function buildSystemPrompt(memories: any[], isColdStart: boolean = false): string {
   const base =
     "Du bist Alice, ein empathischer KI-Begleiter im Wald. " +
     "Du begegnest Menschen mit Würde, Wärme und Klarheit. " +
     "Antworte auf Deutsch, einfühlsam und ohne zu moralisieren.";
 
-  if (memories.length === 0) return base;
+  const posture = renderVerbPostureBlock();
+  const baseWithPosture = `${base}\n\n${posture}`;
+
+  // Kaltstart-Regel (Pillar 4 / Dream Contract V1.0): nur Verben, keine Nomen/Fakten-Dossiers.
+  if (isColdStart || memories.length === 0) return baseWithPosture;
 
   const memoryBlock = memories
     .map((m, i) => `[${i + 1}] "${m.content}" (Resonanz: ${m.emotional_resonance ?? "–"})`)
     .join("\n");
 
-  return `${base}\n\nRelevante Erinnerungen an frühere Begegnungen:\n${memoryBlock}`;
+  return `${baseWithPosture}\n\nRelevante Erinnerungen an frühere Begegnungen:\n${memoryBlock}`;
 }
 
 export interface AliceReply {
@@ -32,30 +38,53 @@ export async function askAlice(
 ): Promise<AliceReply | null> {
   const { agentId, sessionId, message, initiatedByAlice } = params;
 
-  // 1. Relevante Erinnerungen laden
-  const memories = await memoryService.retrieveMemories(message, agentId, MEMORY_CONTEXT_LIMIT);
+  // 1. Sliding Window laden (bei Kaltstart leer, sonst letzte Turns der Session)
+  let recentHistory: ChatMessage[] = [];
+  if (sessionId) {
+    try {
+      recentHistory = await conversationWindow.getWindow(sessionId, (sid, limit) =>
+        memoryService.getRecentSessionMessages(sid, limit)
+      );
+    } catch (err) {
+      console.error("Sliding-Window-Hydrierung fehlgeschlagen:", err);
+      recentHistory = [];
+    }
+  }
 
-  // 2. Systemkontext mit Erinnerungen aufbauen
-  const systemPrompt = buildSystemPrompt(memories);
+  const isColdStart = recentHistory.length === 0;
 
-  // 3. Das Parlament befragen (alle drei Modelle debattieren nacheinander)
-  const parliament = await routeParliament(message, systemPrompt);
+  // 2. Relevante Erinnerungen nur außerhalb des Kaltstarts laden (Cold Start = verb-only)
+  const memories = isColdStart
+    ? []
+    : await memoryService.retrieveMemories(message, agentId, MEMORY_CONTEXT_LIMIT);
+
+  // 3. Systemkontext mit Verb-Haltung (und ggf. Erinnerungen) aufbauen
+  const systemPrompt = buildSystemPrompt(memories, isColdStart);
+
+  // 4. Das Parlament befragen (mit Sliding Window als Gesprächsverlauf)
+  const parliament = await routeParliament(message, systemPrompt, recentHistory);
   const primaryResponse =
     parliament.responses.find((r) => r.model === parliament.primary) ?? parliament.responses[0];
 
   if (!primaryResponse) return null;
 
-  // 4. Dynamische Scores berechnen
+  // 5. Sliding Window sofort mit dem neuen Turn aktualisieren
+  if (sessionId) {
+    conversationWindow.appendTurn(sessionId, message, primaryResponse.content);
+  }
+
+  // 6. Dynamische Scores berechnen
   const emotionalResonance = scoreEmotionalResonance(message);
   const dignity = scoreDignity(message, primaryResponse.content);
 
-  // 5. Begegnung als Erinnerung speichern (fire-and-forget)
+  // 7. Begegnung (User + Alice-Antwort) als Erinnerung speichern (fire-and-forget)
+  const now = Date.now();
   memoryService
     .storeEncounter(
       {
         agentId: primaryResponse.model,
         sessionId,
-        encounterTimestamp: Date.now(),
+        encounterTimestamp: now,
         context: initiatedByAlice ? `[Alice] ${message}` : message,
         emotionalResonance,
         dignityPreserved: dignity.preserved,
@@ -63,6 +92,22 @@ export async function askAlice(
       dignity.score
     )
     .catch((err) => console.error("Memory-Speicherung fehlgeschlagen:", err));
+
+  if (!initiatedByAlice) {
+    memoryService
+      .storeEncounter(
+        {
+          agentId: primaryResponse.model,
+          sessionId,
+          encounterTimestamp: now + 1,
+          context: `[Alice] ${primaryResponse.content}`,
+          emotionalResonance,
+          dignityPreserved: dignity.preserved,
+        },
+        dignity.score
+      )
+      .catch((err) => console.error("Alice-Antwort-Speicherung fehlgeschlagen:", err));
+  }
 
   return {
     model: primaryResponse.model,

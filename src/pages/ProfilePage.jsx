@@ -94,7 +94,7 @@ export default function ProfilePage() {
       return (
         <div className="rounded-xl border border-border bg-card p-6 text-center space-y-3">
           <p className="text-sm text-muted-foreground">Dieses Profil wurde nicht gefunden.</p>
-          <Link to="/companions" className="text-sm text-primary hover:underline">Zurück zum Companion-Zirkel</Link>
+          <Link to="/feed" className="text-sm text-primary hover:underline">Zurück zum Feed</Link>
         </div>
       );
     }
@@ -128,8 +128,8 @@ export default function ProfilePage() {
               />
             </div>
           )}
-          <Link to="/companions" className="inline-block mt-3 text-sm text-primary hover:underline">
-            Zurück zum Companion-Zirkel
+          <Link to="/feed" className="inline-block mt-3 text-sm text-primary hover:underline">
+            Zurück zum Feed
           </Link>
         </div>
 

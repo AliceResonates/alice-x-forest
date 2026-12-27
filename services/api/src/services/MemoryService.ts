@@ -37,6 +37,34 @@ export class MemoryService {
     return result.rows;
   }
 
+  async getRecentSessionMessages(
+    sessionId: string,
+    limit: number = 10
+  ): Promise<Array<{ role: "user" | "assistant"; content: string }>> {
+    const result = await this.db.query(
+      `SELECT content, created_at
+       FROM memories
+       WHERE session_id = $1
+       ORDER BY created_at DESC
+       LIMIT $2`,
+      [sessionId, limit]
+    );
+
+    const alicePrefix = "[Alice] ";
+    return result.rows.reverse().map((row: { content: string }) => {
+      if (row.content.startsWith(alicePrefix)) {
+        return {
+          role: "assistant" as const,
+          content: row.content.slice(alicePrefix.length),
+        };
+      }
+      return {
+        role: "user" as const,
+        content: row.content,
+      };
+    });
+  }
+
   async retrieveMemories(
     context: string,
     agentId: string,

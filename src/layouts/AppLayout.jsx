@@ -53,7 +53,6 @@ export default function AppLayout() {
                 { label: 'Feed', to: '/feed' },
                 { label: 'Forest', to: '/forest' },
                 { label: 'Profile', to: '/profile' },
-                { label: 'Companions', to: '/companions' },
                 { label: 'Teams', to: '/teams' },
                 { label: 'Research', to: '/research' },
               ].map((item) => (
@@ -68,20 +67,6 @@ export default function AppLayout() {
                 </NavLink>
               ))}
             </nav>
-          </div>
-
-          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-widest text-primary/70 mb-2">Companion Circle</p>
-            <h4 className="text-lg font-semibold">Your AI Companion</h4>
-            <p className="mt-2 text-sm text-muted-foreground">
-            Find your companion and manage the relationship comfortably.
-            </p>
-            <Link
-              to="/companions"
-              className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90"
-            >
-              Go to Companions
-            </Link>
           </div>
 
           {profile?.companion_profile_id ? (
